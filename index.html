@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGIS Fasilitas Kesehatan Banda Aceh</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;display:flex;height:100vh;color:#0f172a}
+aside{width:370px;padding:16px;overflow:auto;background:#f8fafc;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;gap:10px}
+#map{flex:1}h1{margin:0;font-size:20px}small{color:#64748b}
+input,select,button{padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%}
+button{background:#0f766e;color:#fff;border:0;cursor:pointer}
+#chips{display:flex;flex-wrap:wrap;gap:6px}#chips label{padding:4px 10px;border-radius:99px;color:#fff;cursor:pointer;font-size:12px}
+#stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+#stat div{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;font-size:11px}#stat b{display:block;font-size:18px}
+.item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;cursor:pointer}.item:hover{border-color:#0f766e}
+.tag{font-size:11px;color:#fff;border-radius:4px;padding:1px 6px}
+.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.legend{background:#fff;padding:8px 10px;border-radius:8px;line-height:1.6;box-shadow:0 1px 5px #0003}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(max-width:800px){body{flex-direction:column-reverse}aside{width:100%;height:45vh}#map{height:55vh}}
+</style></head><body>
+<aside>
+ <div><h1>🏥 WebGIS Fasilitas Kesehatan</h1><small>Kota Banda Aceh, Aceh</small></div>
+ <input id="q" placeholder="Cari nama atau alamat...">
+ <div id="chips"></div>
+ <select id="kec"><option value="">Semua kecamatan</option></select>
+ <div id="stat"></div>
+ <button id="loc">📍 Cari yang terdekat dari lokasi saya</button>
+ <label>Radius: <b id="radv">2 km</b><input type="range" id="rad" min="500" max="5000" step="500" value="2000"></label>
+ <div id="list"></div>
+ <small><a href="data.geojson" download="faskes_banda_aceh.geojson">⬇ Unduh GeoJSON</a> · <a href="admin.html">Admin</a></small>
+</aside>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const C={'Rumah Sakit':'#e11d48','Puskesmas':'#059669','Klinik':'#2563eb','Apotek':'#d97706'};
+const esc=s=>String(s??'-').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const map=L.map('map').setView([5.5483,95.3238],13);
+const base={
+ 'OpenStreetMap':L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+ 'Jalan (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}),
+ 'Topografi':L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap, © OSM'}),
+ 'Satelit':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'})};
+base.OpenStreetMap.addTo(map);L.control.layers(base).addTo(map);L.control.scale().addTo(map);
+const lg=L.control({position:'bottomright'});
+lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>Legenda</b><br>'+Object.entries(C).map(([k,v])=>`<i style="background:${v}"></i>${k}`).join('<br>');return d};lg.addTo(map);
+const grp=L.featureGroup().addTo(map);let data=[],user=null,circle=null,um=null,mk={};
+$('chips').innerHTML=Object.entries(C).map(([k,v])=>`<label style="background:${v}"><input type="checkbox" value="${k}" checked style="width:auto"> ${k}</label>`).join('');
+function render(){
+ const q=$('q').value.toLowerCase(),act=[...document.querySelectorAll('#chips input:checked')].map(i=>i.value),k=$('kec').value;
+ let it=data.filter(f=>{const p=f.properties;return act.includes(p.jenis)&&(!k||p.kecamatan===k)&&((p.nama+' '+p.alamat).toLowerCase().includes(q))});
+ if(user){it.forEach(f=>f.d=map.distance(user,[f.geometry.coordinates[1],f.geometry.coordinates[0]]));it=it.filter(f=>f.d<=+$('rad').value).sort((a,b)=>a.d-b.d)}
+ grp.clearLayers();mk={};
+ it.forEach(f=>{const p=f.properties,[x,y]=f.geometry.coordinates;
+  const m=L.marker([y,x],{icon:L.divIcon({className:'',html:`<div class="pin" style="background:${C[p.jenis]}"></div>`,iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-22]})}).addTo(grp);
+  m.bindPopup(`<b>${esc(p.nama)}</b><br><span class="tag" style="background:${C[p.jenis]}">${esc(p.jenis)}</span><br>📍 ${esc(p.alamat)}<br>Kecamatan: ${esc(p.kecamatan)}<br>🕒 ${esc(p.jam_operasional)}<br>📞 ${esc(p.telepon)}<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}">Rute ke lokasi</a>`);
+  mk[p.id]=m});
+ $('stat').innerHTML=Object.keys(C).map(j=>`<div><b>${it.filter(f=>f.properties.jenis===j).length}</b>${j}</div>`).join('');
+ $('list').innerHTML=it.map(f=>{const p=f.properties;return `<div class="item" onclick="go(${p.id},${f.geometry.coordinates[1]},${f.geometry.coordinates[0]})"><b>${esc(p.nama)}</b><br><span class="tag" style="background:${C[p.jenis]}">${esc(p.jenis)}</span> <small>${esc(p.kecamatan)}${f.d!=null?' · '+(f.d/1000).toFixed(2)+' km':''}</small></div>`}).join('')||'<small>Tidak ada data.</small>';
+}
+function go(id,y,x){map.flyTo([y,x],16);mk[id]&&mk[id].openPopup()}
+(location.search.includes('preview')&&localStorage.getItem('faskes_admin')?Promise.resolve(JSON.parse(localStorage.getItem('faskes_admin'))):fetch('data.geojson').then(r=>r.json())).then(g=>{data=g.features;
+ [...new Set(data.map(f=>f.properties.kecamatan).filter(Boolean))].sort().forEach(k=>$('kec').add(new Option(k,k)));render();
+ if(grp.getLayers().length)map.fitBounds(grp.getBounds().pad(.15))});
+['q','kec'].forEach(i=>$(i).addEventListener('input',render));
+document.querySelectorAll('#chips input').forEach(i=>i.addEventListener('change',render));
+$('rad').addEventListener('input',()=>{$('radv').textContent=($('rad').value/1000)+' km';if(user){drawC();render()}});
+function drawC(){circle&&circle.remove();circle=L.circle(user,{radius:+$('rad').value,color:'#0f766e',fillOpacity:.07}).addTo(map)}
+$('loc').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{
+ user=[p.coords.latitude,p.coords.longitude];um&&um.remove();um=L.circleMarker(user,{radius:8,color:'#fff',fillColor:'#2563eb',fillOpacity:1,weight:3}).addTo(map).bindPopup('Lokasi Anda');
+ drawC();map.fitBounds(circle.getBounds());render()},()=>alert('Lokasi tidak dapat diakses.')):alert('Geolocation tidak didukung.');
+</script></body></html>

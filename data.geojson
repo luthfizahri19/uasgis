@@ -1,0 +1,708 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.3395,
+     5.5637
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "nama": "RSUD dr. Zainoel Abidin",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. T. Moh. Daud Beureueh No.108, Bandar Baru",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.309,
+     5.5483
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "nama": "RSUD Meuraxa",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Soekarno-Hatta No.1, Mibo",
+    "kecamatan": "Banda Raya",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.306,
+     5.55
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "nama": "RS Bhayangkara Banda Aceh",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Cut Nyak Dhien No.23, Lamteumen Barat",
+    "kecamatan": "Jaya Baru",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.333,
+     5.5547
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "nama": "RS Kesdam Iskandar Muda",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. T. Hamzah Bendahara No.1, Kuta Alam",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.34,
+     5.561
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "nama": "RS Jiwa Aceh",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Dr. T. Syarief Thayeb No.25, Bandar Baru",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.3305,
+     5.5527
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "nama": "RSIA Cempaka Az-Zahra",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Pocut Baren No.36, Laksana",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.335,
+     5.5523
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "nama": "RS Cempaka Lima",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Politeknik No.23, Beurawe",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.312,
+     5.55
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "nama": "RS Harapan Bunda",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Teuku Umar No.181, Seutui",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.314,
+     5.547
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "nama": "RS Pertamedika Ummi Rosnati",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Sekolah No.5, Ateuk Pahlawan",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.3205,
+     5.554
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "nama": "RS Meutia",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Cut Mutia No.55, Kampung Baru",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.326,
+     5.5512
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "nama": "RSU Fakinah",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Jend. Sudirman No.27-29",
+    "kecamatan": null,
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.309,
+     5.56
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "nama": "RSIA Provinsi Aceh",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Prof. A. Majid Ibrahim I No.3, Punge Jurong",
+    "kecamatan": "Meuraxa",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.3095,
+     5.5602
+    ]
+   },
+   "properties": {
+    "id": 13,
+    "nama": "RS Gigi dan Mulut USK",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Prof. A. Madjid Ibrahim I No.5, Punge Jurong",
+    "kecamatan": "Meuraxa",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.365,
+     5.5645
+    ]
+   },
+   "properties": {
+    "id": 14,
+    "nama": "RS Pendidikan USK",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Lingkar Kampus, Kopelma Darussalam",
+    "kecamatan": "Syiah Kuala",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.301,
+     5.5341
+    ]
+   },
+   "properties": {
+    "id": 15,
+    "nama": "RS Malahayati",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Cut Nyak Dhien No.498, Lamteumen Timur",
+    "kecamatan": "Jaya Baru",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.352,
+     5.5347
+    ]
+   },
+   "properties": {
+    "id": 16,
+    "nama": "RS Khusus Bedah Sehat Selamat Sejahtera (3S)",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Inspeksi Krueng Aceh No.99, Pango Deah",
+    "kecamatan": "Ulee Kareng",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.312,
+     5.538
+    ]
+   },
+   "properties": {
+    "id": 17,
+    "nama": "RSU Bulan Sabit Merah Indonesia Aceh",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Sultan Malikul Saleh No.17, Lamlagang",
+    "kecamatan": "Banda Raya",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.304,
+     5.559
+    ]
+   },
+   "properties": {
+    "id": 18,
+    "nama": "RS Permata Hati Aceh",
+    "jenis": "Rumah Sakit",
+    "alamat": "Jl. Sultan Iskandar Muda No.217, Blang Oi",
+    "kecamatan": "Meuraxa",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.306,
+     5.561
+    ]
+   },
+   "properties": {
+    "id": 19,
+    "nama": "Puskesmas Meuraxa",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Sultan Iskandar Muda",
+    "kecamatan": "Meuraxa",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.304,
+     5.544
+    ]
+   },
+   "properties": {
+    "id": 20,
+    "nama": "Puskesmas Jaya Baru",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Tgk. Abd. Rahman",
+    "kecamatan": "Jaya Baru",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.313,
+     5.535
+    ]
+   },
+   "properties": {
+    "id": 21,
+    "nama": "Puskesmas Banda Raya",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Tgk. Di Lhong I",
+    "kecamatan": "Banda Raya",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.32,
+     5.548
+    ]
+   },
+   "properties": {
+    "id": 22,
+    "nama": "Puskesmas Baiturrahman",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Belibis Lr. Adam No.6, Labui",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.342,
+     5.54
+    ]
+   },
+   "properties": {
+    "id": 23,
+    "nama": "Puskesmas Batoh",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Kampus Unmuha, Batoh",
+    "kecamatan": "Lueng Bata",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.329,
+     5.563
+    ]
+   },
+   "properties": {
+    "id": 24,
+    "nama": "Puskesmas Kuta Alam",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Twk. Hasyim Banta Muda No.11, Mulia",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.333,
+     5.576
+    ]
+   },
+   "properties": {
+    "id": 25,
+    "nama": "Puskesmas Lampulo",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Buah Delima, Komplek Perikanan Lampulo",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.316,
+     5.565
+    ]
+   },
+   "properties": {
+    "id": 26,
+    "nama": "Puskesmas Lampaseh Kota",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Rama Setia Lr. Syahmidin",
+    "kecamatan": "Kuta Raja",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.359,
+     5.569
+    ]
+   },
+   "properties": {
+    "id": 27,
+    "nama": "Puskesmas Kopelma Darussalam",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Inong Balee No.38",
+    "kecamatan": "Syiah Kuala",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.35,
+     5.57
+    ]
+   },
+   "properties": {
+    "id": 28,
+    "nama": "Puskesmas Jeulingke",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Batee Timoh, Jeulingke",
+    "kecamatan": "Syiah Kuala",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.358,
+     5.548
+    ]
+   },
+   "properties": {
+    "id": 29,
+    "nama": "Puskesmas Ulee Kareng",
+    "jenis": "Puskesmas",
+    "alamat": "Jl. Jurong Dagang, Ceurih",
+    "kecamatan": "Ulee Kareng",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.319,
+     5.5531
+    ]
+   },
+   "properties": {
+    "id": 30,
+    "nama": "Klinik Kimia Farma Diponegoro",
+    "jenis": "Klinik",
+    "alamat": "Jl. Pangeran Diponegoro No.8, Kampung Baru",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.333,
+     5.542
+    ]
+   },
+   "properties": {
+    "id": 31,
+    "nama": "Laboratorium Klinik Kimia Farma Blang Cut",
+    "jenis": "Klinik",
+    "alamat": "Blang Cut",
+    "kecamatan": "Lueng Bata",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.319,
+     5.553
+    ]
+   },
+   "properties": {
+    "id": 32,
+    "nama": "Apotek Kimia Farma Mesjid Raya",
+    "jenis": "Apotek",
+    "alamat": "Jl. Pangeran Diponegoro No.8, Kampung Baru",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.326,
+     5.5565
+    ]
+   },
+   "properties": {
+    "id": 33,
+    "nama": "Apotek Kimia Farma Peunayong",
+    "jenis": "Apotek",
+    "alamat": "Jl. Khairil Anwar No.13, Peunayong",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.314,
+     5.547
+    ]
+   },
+   "properties": {
+    "id": 34,
+    "nama": "Apotek Kimia Farma Seutui",
+    "jenis": "Apotek",
+    "alamat": "Jl. Teuku Umar No.201, Seutui",
+    "kecamatan": "Baiturrahman",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.33,
+     5.5545
+    ]
+   },
+   "properties": {
+    "id": 35,
+    "nama": "Apotek Kimia Farma Pocut Baren",
+    "jenis": "Apotek",
+    "alamat": "Jl. Pocut Baren, Keuramat",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.337,
+     5.562
+    ]
+   },
+   "properties": {
+    "id": 36,
+    "nama": "Apotek Kimia Farma Lamprit",
+    "jenis": "Apotek",
+    "alamat": "Jl. T. Moh. Daud Beureueh, Beurawe",
+    "kecamatan": "Kuta Alam",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.348,
+     5.57
+    ]
+   },
+   "properties": {
+    "id": 37,
+    "nama": "Apotek Kimia Farma Peurada (Unsyiah)",
+    "jenis": "Apotek",
+    "alamat": "Jl. T. Nyak Arief, Jeulingke",
+    "kecamatan": "Syiah Kuala",
+    "telepon": null,
+    "jam_operasional": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Faskes</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{font:14px system-ui;margin:0;background:#f1f5f9;color:#0f172a}main{max-width:1100px;margin:auto;padding:20px;display:grid;gap:16px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 6px #0001}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select{padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;box-sizing:border-box}.full{grid-column:1/-1}#m{height:280px;border-radius:8px}
+button{padding:8px 14px;border:0;border-radius:8px;background:#0f766e;color:#fff;cursor:pointer}.d{background:#e11d48}.s{background:#475569}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}.top{display:flex;justify-content:space-between}
+.note{background:#fef9c3;padding:10px;border-radius:8px}#res a{display:block;padding:4px 0;cursor:pointer;color:#0f766e}</style>
+<main>
+<div class="top"><h2 style="margin:0">Admin Fasilitas Kesehatan</h2><span><a href="index.html?preview=1">Lihat peta (pratinjau)</a> · <a href="index.html">Peta publik</a></span></div>
+<div class="note">Versi statis: perubahan disimpan di peramban ini saja. Klik <b>Unduh data.geojson</b>, lalu timpa file <code>data.geojson</code> di proyek (GitHub/Vercel) agar tampil untuk semua pengunjung.</div>
+<div class="card"><h3 id="jd" style="margin-top:0">Tambah Data <small>(klik peta untuk menentukan koordinat)</small></h3>
+<div class="g"><input id="nama" placeholder="Nama fasilitas"><select id="jenis"><option>Rumah Sakit</option><option>Puskesmas</option><option>Klinik</option><option>Apotek</option></select>
+<input id="alamat" placeholder="Alamat"><input id="kec" placeholder="Kecamatan"><input id="tel" placeholder="Telepon"><input id="jam" placeholder="Jam operasional">
+<input id="lat" placeholder="Latitude"><input id="lng" placeholder="Longitude">
+<input id="q" placeholder="Cari lokasi di OpenStreetMap..."><button class="s" id="cari">Cari</button><div id="res" class="full"></div>
+<div id="m" class="full"></div><button id="simpan">Simpan</button><button class="s" id="batal">Batal / Kosongkan</button></div></div>
+<div class="card"><p><button id="unduh">Unduh data.geojson</button> <button class="s" id="reset">Kembalikan ke data.geojson</button> <label class="s" style="display:inline-block;padding:8px 14px;border-radius:8px;color:#fff;background:#475569;cursor:pointer">Muat file GeoJSON<input type="file" id="file" accept=".geojson,.json" hidden></label></p>
+<table><thead><tr><th>Nama</th><th>Jenis</th><th>Kecamatan</th><th>Koordinat</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id),K='faskes_admin';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D,editId=null,pin=null;
+const m=L.map('m').setView([5.5483,95.3238],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);
+function setPin(la,lo){pin?pin.setLatLng([la,lo]):pin=L.marker([la,lo]).addTo(m);$('lat').value((+la).toFixed(7));$('lng').value((+lo).toFixed(7))}
+$('lat').value='';m.on('click',e=>setPin(e.latlng.lat,e.latlng.lng));
+async function load(){try{const s=localStorage.getItem(K);if(s){D=JSON.parse(s);return}}catch(e){}D=await(await fetch('data.geojson')).json()}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Penyimpanan peramban tidak tersedia; gunakan tombol Unduh.')}draw()}
+function draw(){$('tb').innerHTML=D.features.map(f=>{const p=f.properties,[x,y]=f.geometry.coordinates;
+ return`<tr><td>${esc(p.nama)}</td><td>${esc(p.jenis)}</td><td>${esc(p.kecamatan)}</td><td>${(+y).toFixed(5)}, ${(+x).toFixed(5)}</td><td><button class="s" onclick="ed(${p.id})">Edit</button> <button class="d" onclick="del(${p.id})">Hapus</button></td></tr>`}).join('')}
+function clr(){editId=null;['nama','alamat','kec','tel','jam','lat','lng','q'].forEach(i=>$(i).value='');$('res').innerHTML='';pin&&pin.remove();pin=null;$('jd').firstChild.textContent='Tambah Data '}
+function ed(id){const f=D.features.find(x=>x.properties.id==id),p=f.properties,[x,y]=f.geometry.coordinates;editId=id;
+ $('nama').value=p.nama;$('jenis').value=p.jenis;$('alamat').value=p.alamat||'';$('kec').value=p.kecamatan||'';$('tel').value=p.telepon||'';$('jam').value=p.jam_operasional||'';
+ setPin(y,x);m.setView([y,x],16);$('jd').firstChild.textContent='Edit Data ';scrollTo(0,0)}
+function del(id){if(confirm('Hapus data ini?')){D.features=D.features.filter(x=>x.properties.id!=id);save()}}
+$('simpan').onclick=()=>{const p={nama:$('nama').value.trim(),jenis:$('jenis').value,alamat:$('alamat').value||null,kecamatan:$('kec').value||null,telepon:$('tel').value||null,jam_operasional:$('jam').value||null};
+ const la=parseFloat($('lat').value),lo=parseFloat($('lng').value);if(!p.nama||isNaN(la)||isNaN(lo))return alert('Nama dan koordinat wajib diisi.');
+ if(editId){const f=D.features.find(x=>x.properties.id==editId);Object.assign(f.properties,p);f.geometry.coordinates=[lo,la]}
+ else{const id=Math.max(0,...D.features.map(x=>+x.properties.id))+1;D.features.push({type:'Feature',geometry:{type:'Point',coordinates:[lo,la]},properties:{id,...p}})}
+ clr();save()};
+$('batal').onclick=clr;
+$('cari').onclick=async()=>{$('res').textContent='Mencari...';try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&bounded=1&viewbox=95.27,5.60,95.42,5.50&q='+encodeURIComponent($('q').value||$('nama').value+' Banda Aceh'))).json();
+ $('res').innerHTML=j.length?j.map(x=>`<a data-la="${x.lat}" data-lo="${x.lon}">${esc(x.display_name.slice(0,100))}</a>`).join(''):'Tidak ditemukan.';
+ $('res').querySelectorAll('a').forEach(a=>a.onclick=()=>{setPin(a.dataset.la,a.dataset.lo);m.setView([a.dataset.la,a.dataset.lo],17)})}catch(e){$('res').textContent='Gagal mencari.'}};
+$('unduh').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/geo+json'}));a.download='data.geojson';a.click()};
+$('reset').onclick=async()=>{if(!confirm('Buang perubahan di peramban ini?'))return;try{localStorage.removeItem(K)}catch(e){}await load();draw()};
+$('file').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const g=JSON.parse(r.result);if(g.type!=='FeatureCollection')throw 0;D=g;save()}catch(x){alert('File GeoJSON tidak valid.')}};r.readAsText(e.target.files[0])};
+load().then(draw);
+</script></html>
